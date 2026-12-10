@@ -9,6 +9,22 @@ Statische website (één `index.html`, geen build-stap nodig).
 3. Laat **Framework Preset** op *Other* staan, laat Build Command en Output Directory leeg.
 4. Klik **Deploy**. Elke nieuwe commit op de standaardbranch wordt daarna automatisch online gezet.
 
+## Aanmeldformulier per e-mail
+
+Het formulier op *Lid worden* stuurt elke aanmelding via `api/aanmelden.js` als e-mail naar de ledenadministratie, die hem daarna in Banster invoert. Het versturen gaat via [Resend](https://resend.com).
+
+Stel in Vercel onder **Settings → Environment Variables** in:
+
+| Naam | Waarde |
+|---|---|
+| `RESEND_API_KEY` | API-sleutel uit Resend (API Keys → Create API Key) |
+| `AANMELD_NAAR` | e-mailadres dat de aanmeldingen ontvangt (meerdere: scheiden met komma's) |
+| `AANMELD_VAN` | optioneel: afzender, bijv. `PV Chemiepark Delfzijl <aanmelden@pvcpd.nl>` |
+
+Zonder `AANMELD_VAN` wordt verstuurd vanaf `onboarding@resend.dev`. Dat werkt alleen naar het e-mailadres waarmee je Resend-account is aangemaakt. Om naar andere adressen te sturen: verifieer het domein pvcpd.nl in Resend (Domains) en zet `AANMELD_VAN` op een adres van dat domein.
+
+Na het wijzigen van een variabele: **Deployments → … → Redeploy**.
+
 ## Let op
 
-De formulieren (lid worden met incasso, ideeënbus, nieuwsbrief) controleren alleen de invoer en tonen een bevestiging. Ze versturen nog niets. Daarvoor is nog een koppeling nodig, bijvoorbeeld een formulierdienst of een e-mailservice.
+Het ideeënformulier en de nieuwsbriefaanmelding controleren alleen de invoer en versturen nog niets.

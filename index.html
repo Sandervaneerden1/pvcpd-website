@@ -209,6 +209,7 @@ footer .note{color:#c9d6ee}
 @media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.btn,.co,.what span{transition:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -404,11 +405,12 @@ footer .note{color:#c9d6ee}
           <label>Naam rekeninghouder<input id="f-rh" required></label>
           <label class="chk"><input type="checkbox" id="f-ok" required><span>Ik machtig Personeelsvereniging Chemiepark Delfzijl om de contributie doorlopend van mijn rekening af te schrijven. Een afschrijving kan ik binnen 8 weken laten terugboeken via mijn bank.</span></label>
         </fieldset>
+        <label class="hp" aria-hidden="true">Laat dit veld leeg<input id="f-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <p class="err" id="f-err" role="alert"></p>
-        <button class="btn" type="submit">Aanmelden</button>
+        <button class="btn" type="submit" id="f-send">Aanmelden</button>
         <p class="note" style="margin-top:10px">Liever op papier? Download het <a href="https://www.pvcpd.nl">aanmeldformulier (PDF)</a> en doe het in de rode bus bij loge 3.</p>
       </form>
-      <div class="panel done" id="f-done" hidden><h3>Bedankt voor je aanmelding</h3><p id="f-sum"></p><p class="note">Dit is een voorbeeldversie van de website: er is niets verstuurd en er wordt niets afgeschreven.</p><button class="btn ghost" type="button" id="f-again" style="color:var(--blue)">Nieuw formulier</button></div>
+      <div class="panel done" id="f-done" hidden><h3>Bedankt voor je aanmelding</h3><p id="f-sum"></p><p class="note">Vragen over je aanmelding? Mail naar secretariaat@pvcpd.nl.</p><button class="btn ghost" type="button" id="f-again" style="color:var(--blue)">Nieuw formulier</button></div>
     </div>
     <div class="col">
       <h2>Contributie</h2>
@@ -535,11 +537,17 @@ let own=19.8;
 const calc=()=>{const pct=+bw.value;own=39.6*(100-pct)/100;document.getElementById('c-wg').textContent=eur(39.6-own);document.getElementById('c-me').textContent=eur(own);document.getElementById('c-me2').textContent=eur(own);inc.hidden=own===0;free.hidden=own!==0};
 bw.addEventListener('change',calc);calc();
 form.addEventListener('submit',e=>{e.preventDefault();let bad=[];
-  form.querySelectorAll('input').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok)ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
+  form.querySelectorAll('input:not(#f-hp)').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok)ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
   if(bad.length){err.textContent=bad.some(i=>i.id==='f-iban')&&ib.value?'Controleer je IBAN: dit nummer klopt niet.':bad.some(i=>i.id==='f-ok')&&bad.length===1?'Geef toestemming voor de automatische incasso.':'Vul de gemarkeerde velden in.';bad[0].focus();return}
   err.textContent='';const v=id=>document.getElementById(id).value.trim();
-  document.getElementById('f-sum').textContent=`${v('f-vl')} ${v('f-an')}, we sturen een bevestiging naar ${v('f-em')}. ${own?`Je eigen deel van ${eur(own)} wordt één keer per jaar afgeschreven van ${ib.value} (${v('f-rh')}).`:'Je werkgever betaalt je hele contributie.'}`;
-  form.hidden=true;done.hidden=false;done.scrollIntoView({block:'center'})});
+  const data={voorletters:v('f-vl'),achternaam:v('f-an'),adres:v('f-adr'),postcode:v('f-pc').toUpperCase(),woonplaats:v('f-wp'),email:v('f-em'),telefoon:v('f-tel'),werkgever:v('f-wg'),personeelsnummer:v('f-pn'),bijdrage:bw.value,iban:own?v('f-iban'):'',rekeninghouder:own?v('f-rh'):'',machtiging:own?document.getElementById('f-ok').checked:false,website:v('f-hp')};
+  const btn=document.getElementById('f-send');btn.disabled=true;btn.textContent='Bezig met versturen…';
+  fetch('/api/aanmelden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw new Error(j.fout||'')}))
+  .then(()=>{document.getElementById('f-sum').textContent=`${data.voorletters} ${data.achternaam}, je aanmelding is ontvangen. De ledenadministratie verwerkt hem en stuurt je daarna een bevestiging per e-mail. ${own?`Je eigen deel van ${eur(own)} wordt één keer per jaar afgeschreven van ${ib.value} (${data.rekeninghouder}).`:'Je werkgever betaalt je hele contributie.'}`;
+    form.hidden=true;done.hidden=false;done.scrollIntoView({block:'center'})})
+  .catch(x=>{err.textContent=`Het versturen is niet gelukt${x.message?` (${x.message})`:''}. Probeer het later opnieuw of mail naar secretariaat@pvcpd.nl.`})
+  .finally(()=>{btn.disabled=false;btn.textContent='Aanmelden'})});
 document.getElementById('f-again').addEventListener('click',()=>{form.reset();calc();form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));done.hidden=true;form.hidden=false});
 
 
