@@ -179,12 +179,6 @@ nav a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var
 .form textarea,.form select,.form input:not([type=checkbox]){display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
 .form input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .form input[aria-invalid=true]{border-color:#d23c1e}
-.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
-.calc div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.calc span{display:block;font-size:13px;color:var(--soft)}
-.calc b{font:800 20px Archivo,sans-serif}
-.calc .me{background:var(--brand);border-color:var(--brand);color:#fff}
-.calc .me span{color:#fff}
 .free{background:var(--sky);font-weight:600}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}
@@ -206,7 +200,7 @@ footer h3{font-size:17px;margin-bottom:8px}
 .note{font-size:14px;color:var(--soft)}
 footer .note{color:#c9d6ee}
 @media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto)}.mark{max-width:150px;order:-1;justify-self:start}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
+@media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.btn,.co,.what span{transition:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -384,7 +378,7 @@ footer .note{color:#c9d6ee}
 
 <!-- LID WORDEN -->
 <section class="page" id="p-lid-worden">
-  <div class="pagehead band"><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Voor <span class="nums">€ 39,60</span> per jaar, waarvan je werkgever een groot deel of alles betaalt, doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Als lid doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div>
       <h2 id="aanmelden">Aanmelden en machtigen</h2>
@@ -395,15 +389,12 @@ footer .note{color:#c9d6ee}
           <div class="row2"><label>Postcode<input id="f-pc" autocomplete="postal-code" required pattern="[1-9][0-9]{3} ?[A-Za-z]{2}"></label><label>Woonplaats<input id="f-wp" autocomplete="address-level2" required></label></div>
           <div class="row2"><label>E-mail<input id="f-em" type="email" autocomplete="email" required></label><label>Telefoon<input id="f-tel" type="tel" autocomplete="tel"></label></div>
           <div class="row2"><label>Werkgever op het Chemiepark<input id="f-wg" required></label><label>Personeelsnummer<input id="f-pn"></label></div>
-          <label>Bijdrage van je werkgever<select id="f-bw"><option value="100">Mijn werkgever betaalt 100%</option><option value="50" selected>Mijn werkgever betaalt 50%</option><option value="0">Geen bijdrage van mijn werkgever</option></select></label>
-          <div class="calc" aria-live="polite"><div><span>Contributie</span><b class="nums">€ 39,60</b></div><div><span>Werkgever betaalt</span><b class="nums" id="c-wg">€ 19,80</b></div><div class="me"><span>Jij betaalt per jaar</span><b class="nums" id="c-me">€ 19,80</b></div></div>
         </fieldset>
-        <p class="panel free" id="f-free" hidden>Je werkgever betaalt je contributie helemaal. Je hoeft geen machtiging af te geven.</p>
-        <fieldset id="f-inc"><legend>Automatische incasso</legend>
-          <p class="note">Je eigen deel van <b class="nums" id="c-me2">€ 19,80</b> wordt één keer per jaar van je rekening afgeschreven.</p>
-          <label>IBAN<input id="f-iban" autocomplete="off" required placeholder="NL00 BANK 0123 4567 89" spellcheck="false"></label>
-          <label>Naam rekeninghouder<input id="f-rh" required></label>
-          <label class="chk"><input type="checkbox" id="f-ok" required><span>Ik machtig Personeelsvereniging Chemiepark Delfzijl om de contributie doorlopend van mijn rekening af te schrijven. Een afschrijving kan ik binnen 8 weken laten terugboeken via mijn bank.</span></label>
+        <fieldset id="f-inc"><legend>Automatische incasso (optioneel)</legend>
+          <p class="note">Wil je je eigen deel van de contributie laten afschrijven? Vul dan je rekeninggegevens in. Je mag dit ook leeg laten.</p>
+          <label>IBAN<input id="f-iban" autocomplete="off" placeholder="NL00 BANK 0123 4567 89" spellcheck="false"></label>
+          <label>Naam rekeninghouder<input id="f-rh"></label>
+          <label class="chk"><input type="checkbox" id="f-ok"><span>Ik machtig Personeelsvereniging Chemiepark Delfzijl om de contributie doorlopend van mijn rekening af te schrijven. Een afschrijving kan ik binnen 8 weken laten terugboeken via mijn bank.</span></label>
         </fieldset>
         <label class="hp" aria-hidden="true">Laat dit veld leeg<input id="f-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <p class="err" id="f-err" role="alert"></p>
@@ -414,7 +405,7 @@ footer .note{color:#c9d6ee}
     </div>
     <div class="col">
       <h2>Contributie</h2>
-      <div class="panel"><h3>Wat betaal je?</h3><p><b class="nums">€ 39,60</b> per jaar. Je werkgever betaalt mee; hoeveel verschilt per bedrijf.</p><dl class="kv"><dt>Werkgever 100%</dt><dd>jij betaalt <span class="nums">€ 0,00</span></dd><dt>Werkgever 50%</dt><dd>jij betaalt <span class="nums">€ 19,80</span> per jaar</dd><dt>Geen bijdrage</dt><dd>jij betaalt <span class="nums">€ 39,60</span> per jaar</dd></dl></div>
+      <div class="panel"><h3>Wat betaal je?</h3><p>Hoeveel je werkgever meebetaalt aan je contributie, verschilt per bedrijf. Het bestuur regelt dit met je werkgever; na je aanmelding hoor je wat jouw deel is.</p></div>
       <div class="panel"><h3>Wat gebeurt er na aanmelding?</h3><ol class="steps"><li>Het secretariaat verwerkt je aanmelding.</li><li>Je ontvangt een bevestiging per e-mail.</li><li style="padding-bottom:0">Je krijgt eenmalig gratis een ledenpas.</li></ol></div>
       <div class="panel"><h3>Over de ledenpas</h3><ul style="margin:0;padding-left:20px">
         <li>Alleen voor leden en hun huisgenoten.</li>
@@ -531,24 +522,22 @@ const ibanOk=v=>{const s=v.replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[
 const form=document.getElementById('form'),err=document.getElementById('f-err'),done=document.getElementById('f-done');
 const ib=document.getElementById('f-iban');
 ib.addEventListener('blur',()=>{const s=ib.value.replace(/\s+/g,'').toUpperCase();ib.value=s.replace(/(.{4})/g,'$1 ').trim()});
-const bw=document.getElementById('f-bw'),inc=document.getElementById('f-inc'),free=document.getElementById('f-free');
-const eur=n=>'€ '+n.toFixed(2).replace('.',',');
-let own=19.8;
-const calc=()=>{const pct=+bw.value;own=39.6*(100-pct)/100;document.getElementById('c-wg').textContent=eur(39.6-own);document.getElementById('c-me').textContent=eur(own);document.getElementById('c-me2').textContent=eur(own);inc.hidden=own===0;free.hidden=own!==0};
-bw.addEventListener('change',calc);calc();
-form.addEventListener('submit',e=>{e.preventDefault();let bad=[];
-  form.querySelectorAll('input:not(#f-hp)').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok)ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
+const rh=document.getElementById('f-rh'),okb=document.getElementById('f-ok');
+/* incasso is optioneel; wie iets invult, vult alle drie de velden in */
+const wantsInc=()=>!!(ib.value.trim()||rh.value.trim()||okb.checked);
+form.addEventListener('submit',e=>{e.preventDefault();let bad=[];const inc=wantsInc();[ib,rh,okb].forEach(i=>i.required=inc);
+  form.querySelectorAll('input:not(#f-hp)').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok&&i.value.trim())ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
   if(bad.length){err.textContent=bad.some(i=>i.id==='f-iban')&&ib.value?'Controleer je IBAN: dit nummer klopt niet.':bad.some(i=>i.id==='f-ok')&&bad.length===1?'Geef toestemming voor de automatische incasso.':'Vul de gemarkeerde velden in.';bad[0].focus();return}
   err.textContent='';const v=id=>document.getElementById(id).value.trim();
-  const data={voorletters:v('f-vl'),achternaam:v('f-an'),adres:v('f-adr'),postcode:v('f-pc').toUpperCase(),woonplaats:v('f-wp'),email:v('f-em'),telefoon:v('f-tel'),werkgever:v('f-wg'),personeelsnummer:v('f-pn'),bijdrage:bw.value,iban:own?v('f-iban'):'',rekeninghouder:own?v('f-rh'):'',machtiging:own?document.getElementById('f-ok').checked:false,website:v('f-hp')};
+  const data={voorletters:v('f-vl'),achternaam:v('f-an'),adres:v('f-adr'),postcode:v('f-pc').toUpperCase(),woonplaats:v('f-wp'),email:v('f-em'),telefoon:v('f-tel'),werkgever:v('f-wg'),personeelsnummer:v('f-pn'),iban:inc?v('f-iban'):'',rekeninghouder:inc?v('f-rh'):'',machtiging:inc&&okb.checked,website:v('f-hp')};
   const btn=document.getElementById('f-send');btn.disabled=true;btn.textContent='Bezig met versturen…';
   fetch('/api/aanmelden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw new Error(j.fout||'')}))
-  .then(()=>{document.getElementById('f-sum').textContent=`${data.voorletters} ${data.achternaam}, je aanmelding is ontvangen. De ledenadministratie verwerkt hem en stuurt je daarna een bevestiging per e-mail. ${own?`Je eigen deel van ${eur(own)} wordt één keer per jaar afgeschreven van ${ib.value} (${data.rekeninghouder}).`:'Je werkgever betaalt je hele contributie.'}`;
+  .then(()=>{document.getElementById('f-sum').textContent=`${data.voorletters} ${data.achternaam}, je aanmelding is ontvangen. De ledenadministratie verwerkt hem en stuurt je daarna een bevestiging per e-mail. ${inc?`Je hebt een machtiging afgegeven voor automatische incasso van ${ib.value} (${data.rekeninghouder}).`:''}`;
     form.hidden=true;done.hidden=false;done.scrollIntoView({block:'center'})})
   .catch(x=>{err.textContent=`Het versturen is niet gelukt${x.message?` (${x.message})`:''}. Probeer het later opnieuw of mail naar secretariaat@pvcpd.nl.`})
   .finally(()=>{btn.disabled=false;btn.textContent='Aanmelden'})});
-document.getElementById('f-again').addEventListener('click',()=>{form.reset();calc();form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));done.hidden=true;form.hidden=false});
+document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));done.hidden=true;form.hidden=false});
 
 
 /* routing */

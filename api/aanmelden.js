@@ -9,8 +9,6 @@
 //                              "PV Chemiepark Delfzijl <aanmelden@pvcpd.nl>")
 // Na het wijzigen van een variabele: opnieuw deployen (Deployments → … → Redeploy).
 
-const CONTRIBUTIE = 39.6;
-
 const FIELDS = {
   voorletters: { label: 'Voorletters', required: true, max: 20 },
   achternaam: { label: 'Achternaam', required: true, max: 80 },
@@ -21,7 +19,6 @@ const FIELDS = {
   telefoon: { label: 'Telefoon', required: false, max: 30 },
   werkgever: { label: 'Werkgever', required: true, max: 120 },
   personeelsnummer: { label: 'Personeelsnummer', required: false, max: 40 },
-  bijdrage: { label: 'Bijdrage werkgever (%)', required: true, max: 3 },
   iban: { label: 'IBAN', required: false, max: 42 },
   rekeninghouder: { label: 'Naam rekeninghouder', required: false, max: 120 },
 };
@@ -35,7 +32,6 @@ const ibanOk = (v) => {
   return m === 1;
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const eur = (n) => '€ ' + n.toFixed(2).replace('.', ',');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -59,11 +55,11 @@ module.exports = async (req, res) => {
     if (f.required && !v) return res.status(400).json({ ok: false, fout: `${f.label} ontbreekt.` });
     d[key] = v;
   }
-  if (!['0', '50', '100'].includes(d.bijdrage)) return res.status(400).json({ ok: false, fout: 'Ongeldige werkgeversbijdrage.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return res.status(400).json({ ok: false, fout: 'Ongeldig e-mailadres.' });
 
-  const eigen = Math.round(CONTRIBUTIE * (100 - +d.bijdrage)) / 100;
-  if (eigen > 0) {
+  // Automatische incasso is optioneel. Wie er iets van invult, moet alles invullen.
+  const incasso = !!(d.iban || d.rekeninghouder || body.machtiging === true);
+  if (incasso) {
     if (!ibanOk(d.iban)) return res.status(400).json({ ok: false, fout: 'Ongeldig IBAN.' });
     if (!d.rekeninghouder) return res.status(400).json({ ok: false, fout: 'Naam rekeninghouder ontbreekt.' });
     if (body.machtiging !== true) return res.status(400).json({ ok: false, fout: 'Machtiging ontbreekt.' });
@@ -84,11 +80,9 @@ module.exports = async (req, res) => {
   const tijd = new Date().toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'long', timeStyle: 'short' });
   const rows = [
     ...Object.entries(FIELDS)
-      .filter(([k]) => !['bijdrage', 'iban', 'rekeninghouder'].includes(k))
+      .filter(([k]) => !['iban', 'rekeninghouder'].includes(k))
       .map(([k, f]) => [f.label, d[k] || '-']),
-    ['Bijdrage werkgever', `${d.bijdrage}% (${eur(CONTRIBUTIE - eigen)})`],
-    ['Eigen deel per jaar', eur(eigen)],
-    ['Automatische incasso', eigen > 0 ? 'Ja, machtiging afgegeven' : 'Niet nodig'],
+    ['Automatische incasso', incasso ? 'Ja, machtiging afgegeven' : 'Nee'],
     ['IBAN', d.iban || '-'],
     ['Naam rekeninghouder', d.rekeninghouder || '-'],
     ['Aangemeld op', tijd],
