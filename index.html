@@ -399,6 +399,7 @@ footer .note{color:#c9d6ee}
         <label class="hp" aria-hidden="true">Laat dit veld leeg<input id="f-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn" type="submit" id="f-send">Aanmelden</button>
+        <p class="note" style="margin-top:10px">Lees in onze <a href="#privacy">privacyverklaring</a> wat we met je gegevens doen.</p>
         <p class="note" style="margin-top:10px">Liever op papier? Download het <a href="https://www.pvcpd.nl">aanmeldformulier (PDF)</a> en doe het in de rode bus bij loge 3.</p>
       </form>
       <div class="panel done" id="f-done" hidden><h3>Bedankt voor je aanmelding</h3><p id="f-sum"></p><p class="note">Vragen over je aanmelding? Mail naar secretariaat@pvcpd.nl.</p><button class="btn ghost" type="button" id="f-again" style="color:var(--blue)">Nieuw formulier</button></div>
@@ -429,11 +430,27 @@ footer .note{color:#c9d6ee}
     <div class="panel"><h3>Klaverjassen</h3><p>Voor vragen over de kaartclub bel je Pieter Haan op <span class="nums">06 53 84 63 10</span>.</p><a href="#klaverjassen">Alles over klaverjassen</a></div>
   </div></div>
 </section>
+<!-- PRIVACY -->
+<section class="page" id="p-privacy">
+  <div class="pagehead band"><div class="wrap"><h1>Privacyverklaring</h1><p>Wat we doen met de gegevens die je ons geeft, en welke rechten je hebt.</p></div></div>
+  <div class="band"><div class="wrap grid2">
+    <div class="col">
+      <div class="panel"><h3>Wie zijn wij</h3><p>Personeelsvereniging Chemiepark Delfzijl, Oosterhorn 4, 9936 HD Delfzijl, is verantwoordelijk voor de gegevens die je ons geeft. Vragen over privacy? Mail naar <a href="mailto:secretariaat@pvcpd.nl">secretariaat@pvcpd.nl</a>.</p></div>
+      <div class="panel"><h3>Welke gegevens en waarom</h3><p>Meld je je aan als lid, dan vragen we je naam, adres, e-mail, telefoonnummer, werkgever en personeelsnummer. Die gebruiken we voor je lidmaatschap, de ledenpas en uitnodigingen voor activiteiten.</p><p>Kies je voor automatische incasso, dan vragen we ook je IBAN, de naam van de rekeninghouder en je machtiging. Die gebruiken we alleen om je contributie te innen. Incasso is niet verplicht.</p></div>
+      <div class="panel"><h3>Grondslag</h3><p>We verwerken je gegevens omdat ze nodig zijn voor je lidmaatschap (uitvoering van de overeenkomst). Voor de incasso geef je ons daarnaast zelf een machtiging, die je altijd kunt intrekken.</p></div>
+    </div>
+    <div class="col">
+      <div class="panel"><h3>Hoe je gegevens bij ons komen</h3><p>Het formulier op de website slaat niets op. Je gegevens gaan via een beveiligde verbinding per e-mail naar de ledenadministratie, die ze in ons ledenbestand (Banster) zet. Voor de website en het versturen van de e-mail gebruiken we Vercel en Resend, op servers in de Europese Unie. Met je IBAN maken we het incassobestand bij onze bank.</p><p>Alleen de ledenadministratie en de penningmeester kunnen je gegevens zien. We verkopen je gegevens nooit en geven ze niet aan anderen.</p></div>
+      <div class="panel"><h3>Hoe lang we ze bewaren</h3><p>Zolang je lid bent. Na je opzegging verwijderen we je gegevens binnen 1 jaar. Gegevens die we voor de boekhouding moeten bewaren, zoals betalingen, bewaren we 7 jaar, zoals de wet voorschrijft. De aanmeldmail verwijderen we zodra je in de ledenadministratie staat.</p></div>
+      <div class="panel"><h3>Jouw rechten</h3><p>Je mag je gegevens inzien, laten verbeteren of laten verwijderen, en je kunt je machtiging altijd intrekken. Mail daarvoor naar <a href="mailto:secretariaat@pvcpd.nl">secretariaat@pvcpd.nl</a>. Een afschrijving kun je binnen 8 weken via je bank laten terugboeken.</p><p>Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p></div>
+    </div>
+  </div></div>
+</section>
 </main>
 
 <footer class="band"><div class="wrap">
   <div><h3>PV Chemiepark Delfzijl</h3><p>Oosterhorn 4, 9936 HD Delfzijl<br>0596 859 276<br>secretariaat@pvcpd.nl</p></div>
-  <div><h3>Snel naar</h3><p><a href="#agenda">Agenda</a><br><a href="#voordeelacties">Voordeelacties</a><br><a href="#lid-worden">Lid worden</a></p></div>
+  <div><h3>Snel naar</h3><p><a href="#agenda">Agenda</a><br><a href="#voordeelacties">Voordeelacties</a><br><a href="#lid-worden">Lid worden</a><br><a href="#privacy">Privacyverklaring</a></p></div>
   <div><h3>Over deze versie</h3><p class="note">Eerste ontwerp voor de nieuwe website, met de inhoud van de huidige site pvcpd.nl.</p></div>
 </div></footer>
 
@@ -541,7 +558,7 @@ document.getElementById('f-again').addEventListener('click',()=>{form.reset();fo
 
 
 /* routing */
-const pages=['home','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact'];
+const pages=['home','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact','privacy'];
 const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const p=act?'act':pages.includes(h)?h:'home';[...pages,'act'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }

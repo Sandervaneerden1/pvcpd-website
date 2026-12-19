@@ -21,6 +21,8 @@ Stel in Vercel onder **Settings → Environment Variables** in:
 | `AANMELD_NAAR` | e-mailadres dat de aanmeldingen ontvangt (meerdere: scheiden met komma's) |
 | `AANMELD_VAN` | optioneel: afzender, bijv. `PV Chemiepark Delfzijl <aanmelden@pvcpd.nl>` |
 
+De functie draait in Frankfurt (`regions` in `vercel.json`). Kies bij het toevoegen van het domein in Resend de regio **eu-west-1 (Ireland)**, zodat de mails ook in de EU worden verwerkt. Wil je de regio later wijzigen, dan moet je het domein opnieuw toevoegen. Zolang je nog vanaf `onboarding@resend.dev` verstuurt, gaan de mails via de VS.
+
 Zonder `AANMELD_VAN` wordt verstuurd vanaf `onboarding@resend.dev`. Dat werkt alleen naar het e-mailadres waarmee je Resend-account is aangemaakt. Om naar andere adressen te sturen: verifieer het domein pvcpd.nl in Resend (Domains) en zet `AANMELD_VAN` op een adres van dat domein.
 
 Na het wijzigen van een variabele: **Deployments → … → Redeploy**.
