@@ -182,12 +182,6 @@ nav a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var
 .form textarea,.form select,.form input:not([type=checkbox]){display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
 .form input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .form input[aria-invalid=true]{border-color:#d23c1e}
-.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
-.calc div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.calc span{display:block;font-size:13px;color:var(--soft)}
-.calc b{font:800 20px Archivo,sans-serif}
-.calc .me{background:var(--brand);border-color:var(--brand);color:#fff}
-.calc .me span{color:#fff}
 .free{background:var(--sky);font-weight:600}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}
@@ -209,9 +203,17 @@ footer h3{font-size:17px;margin-bottom:8px}
 .note{font-size:14px;color:var(--soft)}
 footer .note{color:#c9d6ee}
 @media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto)}.mark{max-width:150px;order:-1;justify-self:start}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
+@media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.btn,.co,.what span{transition:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* foto's */
+.slide.ph{padding-right:46%}
+.slide .sp{position:absolute;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.slide.ph::after{display:none}
+img.nwt{object-fit:cover;background:var(--sky)}
+img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
+@media(max-width:600px){.slide.ph{padding:150px 20px 20px}.slide .sp{inset:0 0 auto 0;width:100%;height:140px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}}
+.credit{font-size:13px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -257,10 +259,10 @@ footer .note{color:#c9d6ee}
     <h2>Komende activiteiten</h2>
     <div class="show" aria-roledescription="carrousel" aria-label="Komende activiteiten">
       <div class="track" id="track">
-        <article class="slide s1"><span class="kick">Workshop · 15 en 16 december</span><h3>Kerstdecoratie maken</h3><p>Maak samen met collega's een eigen kerststuk. Op twee avonden, dus kies wat jou past.</p><a class="btn" href="#act-kerstworkshop-15-december">Lees meer</a></article>
-        <article class="slide s2"><span class="kick">Kaartclub · 17 december</span><h3>Kerstavond klaverjassen</h3><p>In wijkcentrum De Boug in Delfzijl, vanaf 19.00 uur. Ook niet-leden zijn welkom.</p><a class="btn" href="#klaverjassen">Speeldata en inleg</a></article>
-        <article class="slide s3"><span class="kick">Theater · seizoen 2026/2027</span><h3>Voorstellingen in De Molenberg</h3><p>Leden krijgen korting op het theaterprogramma van De Molenberg in Delfzijl.</p><a class="btn" href="#act-theater-molenberg">Lees meer</a></article>
-        <article class="slide s4"><span class="kick">Kaartclub · 18 maart 2027</span><h3>Paasavond klaverjassen</h3><p>De paasavond van de kaartclub in De Boug, vanaf 19.00 uur.</p><a class="btn" href="#klaverjassen">Speeldata en inleg</a></article>
+        <article class="slide s1 ph"><img class="sp" src="img/kerstworkshop.jpg" alt="" loading="lazy"><span class="kick">Workshop · 15 en 16 december</span><h3>Kerstdecoratie maken</h3><p>Maak samen met collega's een eigen kerststuk. Op twee avonden, dus kies wat jou past.</p><a class="btn" href="#act-kerstworkshop-15-december">Lees meer</a></article>
+        <article class="slide s2 ph"><img class="sp" src="img/klaverjassen.jpg" alt="" loading="lazy"><span class="kick">Kaartclub · 17 december</span><h3>Kerstavond klaverjassen</h3><p>In wijkcentrum De Boug in Delfzijl, vanaf 19.00 uur. Ook niet-leden zijn welkom.</p><a class="btn" href="#klaverjassen">Speeldata en inleg</a></article>
+        <article class="slide s3 ph"><img class="sp" src="img/theater-molenberg.jpg" alt="" loading="lazy"><span class="kick">Theater · seizoen 2026/2027</span><h3>Voorstellingen in De Molenberg</h3><p>Leden krijgen korting op het theaterprogramma van De Molenberg in Delfzijl.</p><a class="btn" href="#act-theater-molenberg">Lees meer</a></article>
+        <article class="slide s4 ph"><img class="sp" src="img/paasei-workshop.jpg" alt="" loading="lazy"><span class="kick">Kaartclub · 18 maart 2027</span><h3>Paasavond klaverjassen</h3><p>De paasavond van de kaartclub in De Boug, vanaf 19.00 uur.</p><a class="btn" href="#klaverjassen">Speeldata en inleg</a></article>
       </div>
       <div class="ctl"><button class="arr" id="prev" aria-label="Vorige">&#8249;</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="Volgende">&#8250;</button></div>
     </div>
@@ -269,7 +271,7 @@ footer .note{color:#c9d6ee}
     <div>
       <h2>Nieuws</h2>
       <div class="news" id="news"></div>
-      <p class="note" style="margin-top:8px">Voorbeeldberichten op basis van de activiteiten van dit jaar. De afbeeldingen worden vervangen door foto's.</p>
+      <p class="note" style="margin-top:8px">Voorbeeldberichten op basis van de activiteiten van dit jaar, met sfeerfoto's. Eigen foto's van de activiteiten kunnen deze later vervangen.</p>
       <div class="btns" style="margin-top:6px"><a class="btn ghost" style="color:var(--blue)" href="#nieuwsbrieven">Alle nieuwsbrieven</a></div>
     </div>
     <div class="col">
@@ -410,7 +412,7 @@ footer .note{color:#c9d6ee}
 
 <!-- LID WORDEN -->
 <section class="page" id="p-lid-worden">
-  <div class="pagehead band"><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Voor <span class="nums">€ 39,60</span> per jaar, waarvan je werkgever een groot deel of alles betaalt, doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Als lid doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div>
       <h2 id="aanmelden">Aanmelden en machtigen</h2>
@@ -421,26 +423,24 @@ footer .note{color:#c9d6ee}
           <div class="row2"><label>Postcode<input id="f-pc" autocomplete="postal-code" required pattern="[1-9][0-9]{3} ?[A-Za-z]{2}"></label><label>Woonplaats<input id="f-wp" autocomplete="address-level2" required></label></div>
           <div class="row2"><label>E-mail<input id="f-em" type="email" autocomplete="email" required></label><label>Telefoon<input id="f-tel" type="tel" autocomplete="tel"></label></div>
           <div class="row2"><label>Werkgever op het Chemiepark<input id="f-wg" required></label><label>Personeelsnummer<input id="f-pn"></label></div>
-          <label>Bijdrage van je werkgever<select id="f-bw"><option value="100">Mijn werkgever betaalt 100%</option><option value="50" selected>Mijn werkgever betaalt 50%</option><option value="0">Geen bijdrage van mijn werkgever</option></select></label>
-          <div class="calc" aria-live="polite"><div><span>Contributie</span><b class="nums">€ 39,60</b></div><div><span>Werkgever betaalt</span><b class="nums" id="c-wg">€ 19,80</b></div><div class="me"><span>Jij betaalt per jaar</span><b class="nums" id="c-me">€ 19,80</b></div></div>
         </fieldset>
-        <p class="panel free" id="f-free" hidden>Je werkgever betaalt je contributie helemaal. Je hoeft geen machtiging af te geven.</p>
-        <fieldset id="f-inc"><legend>Automatische incasso</legend>
-          <p class="note">Je eigen deel van <b class="nums" id="c-me2">€ 19,80</b> wordt één keer per jaar van je rekening afgeschreven.</p>
-          <label>IBAN<input id="f-iban" autocomplete="off" required placeholder="NL00 BANK 0123 4567 89" spellcheck="false"></label>
-          <label>Naam rekeninghouder<input id="f-rh" required></label>
-          <label class="chk"><input type="checkbox" id="f-ok" required><span>Ik machtig Personeelsvereniging Chemiepark Delfzijl om de contributie doorlopend van mijn rekening af te schrijven. Een afschrijving kan ik binnen 8 weken laten terugboeken via mijn bank.</span></label>
+        <fieldset id="f-inc"><legend>Automatische incasso (optioneel)</legend>
+          <p class="note">Wil je je eigen deel van de contributie laten afschrijven? Vul dan je rekeninggegevens in. Je mag dit ook leeg laten.</p>
+          <label>IBAN<input id="f-iban" autocomplete="off" placeholder="NL00 BANK 0123 4567 89" spellcheck="false"></label>
+          <label>Naam rekeninghouder<input id="f-rh"></label>
+          <label class="chk"><input type="checkbox" id="f-ok"><span>Ik machtig Personeelsvereniging Chemiepark Delfzijl om de contributie doorlopend van mijn rekening af te schrijven. Een afschrijving kan ik binnen 8 weken laten terugboeken via mijn bank.</span></label>
         </fieldset>
         <label class="hp" aria-hidden="true">Laat dit veld leeg<input id="f-hp" name="website" tabindex="-1" autocomplete="off"></label>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn" type="submit" id="f-send">Aanmelden</button>
+        <p class="note" style="margin-top:10px">Lees in onze <a href="#privacy">privacyverklaring</a> wat we met je gegevens doen.</p>
         <p class="note" style="margin-top:10px">Liever op papier? Download het <a href="https://www.pvcpd.nl">aanmeldformulier (PDF)</a> en doe het in de rode bus bij loge 3.</p>
       </form>
       <div class="panel done" id="f-done" hidden><h3>Bedankt voor je aanmelding</h3><p id="f-sum"></p><p class="note">Vragen over je aanmelding? Mail naar secretariaat@pvcpd.nl.</p><button class="btn ghost" type="button" id="f-again" style="color:var(--blue)">Nieuw formulier</button></div>
     </div>
     <div class="col">
       <h2>Contributie</h2>
-      <div class="panel"><h3>Wat betaal je?</h3><p><b class="nums">€ 39,60</b> per jaar. Je werkgever betaalt mee; hoeveel verschilt per bedrijf.</p><dl class="kv"><dt>Werkgever 100%</dt><dd>jij betaalt <span class="nums">€ 0,00</span></dd><dt>Werkgever 50%</dt><dd>jij betaalt <span class="nums">€ 19,80</span> per jaar</dd><dt>Geen bijdrage</dt><dd>jij betaalt <span class="nums">€ 39,60</span> per jaar</dd></dl></div>
+      <div class="panel"><h3>Wat betaal je?</h3><p>Hoeveel je werkgever meebetaalt aan je contributie, verschilt per bedrijf. Het bestuur regelt dit met je werkgever; na je aanmelding hoor je wat jouw deel is.</p></div>
       <div class="panel"><h3>Wat gebeurt er na aanmelding?</h3><ol class="steps"><li>Het secretariaat verwerkt je aanmelding.</li><li>Je ontvangt een bevestiging per e-mail.</li><li style="padding-bottom:0">Je krijgt eenmalig gratis een ledenpas.</li></ol></div>
       <div class="panel"><h3>Over de ledenpas</h3><ul style="margin:0;padding-left:20px">
         <li>Alleen voor leden en hun huisgenoten.</li>
@@ -464,12 +464,28 @@ footer .note{color:#c9d6ee}
     <div class="panel"><h3>Klaverjassen</h3><p>Voor vragen over de kaartclub bel je Pieter Haan op <span class="nums">06 53 84 63 10</span>.</p><a href="#klaverjassen">Alles over klaverjassen</a></div>
   </div></div>
 </section>
+<!-- PRIVACY -->
+<section class="page" id="p-privacy">
+  <div class="pagehead band"><div class="wrap"><h1>Privacyverklaring</h1><p>Wat we doen met de gegevens die je ons geeft, en welke rechten je hebt.</p></div></div>
+  <div class="band"><div class="wrap grid2">
+    <div class="col">
+      <div class="panel"><h3>Wie zijn wij</h3><p>Personeelsvereniging Chemiepark Delfzijl, Oosterhorn 4, 9936 HD Delfzijl, is verantwoordelijk voor de gegevens die je ons geeft. Vragen over privacy? Mail naar <a href="mailto:secretariaat@pvcpd.nl">secretariaat@pvcpd.nl</a>.</p></div>
+      <div class="panel"><h3>Welke gegevens en waarom</h3><p>Meld je je aan als lid, dan vragen we je naam, adres, e-mail, telefoonnummer, werkgever en personeelsnummer. Die gebruiken we voor je lidmaatschap, de ledenpas en uitnodigingen voor activiteiten.</p><p>Kies je voor automatische incasso, dan vragen we ook je IBAN, de naam van de rekeninghouder en je machtiging. Die gebruiken we alleen om je contributie te innen. Incasso is niet verplicht.</p></div>
+      <div class="panel"><h3>Grondslag</h3><p>We verwerken je gegevens omdat ze nodig zijn voor je lidmaatschap (uitvoering van de overeenkomst). Voor de incasso geef je ons daarnaast zelf een machtiging, die je altijd kunt intrekken.</p></div>
+    </div>
+    <div class="col">
+      <div class="panel"><h3>Hoe je gegevens bij ons komen</h3><p>Het formulier op de website slaat niets op. Je gegevens gaan via een beveiligde verbinding per e-mail naar de ledenadministratie, die ze in ons ledenbestand (Banster) zet. Voor de website en het versturen van de e-mail gebruiken we Vercel en Resend, op servers in de Europese Unie. Met je IBAN maken we het incassobestand bij onze bank.</p><p>Alleen de ledenadministratie en de penningmeester kunnen je gegevens zien. We verkopen je gegevens nooit en geven ze niet aan anderen.</p></div>
+      <div class="panel"><h3>Hoe lang we ze bewaren</h3><p>Zolang je lid bent. Na je opzegging verwijderen we je gegevens binnen 1 jaar. Gegevens die we voor de boekhouding moeten bewaren, zoals betalingen, bewaren we 7 jaar, zoals de wet voorschrijft. De aanmeldmail verwijderen we zodra je in de ledenadministratie staat.</p></div>
+      <div class="panel"><h3>Jouw rechten</h3><p>Je mag je gegevens inzien, laten verbeteren of laten verwijderen, en je kunt je machtiging altijd intrekken. Mail daarvoor naar <a href="mailto:secretariaat@pvcpd.nl">secretariaat@pvcpd.nl</a>. Een afschrijving kun je binnen 8 weken via je bank laten terugboeken.</p><p>Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.</p></div>
+    </div>
+  </div></div>
+</section>
 </main>
 
 <footer class="band"><div class="wrap">
   <div><h3>PV Chemiepark Delfzijl</h3><p>Oosterhorn 4, 9936 HD Delfzijl<br>0596 859 276<br>secretariaat@pvcpd.nl</p></div>
-  <div><h3>Snel naar</h3><p><a href="#agenda">Agenda</a><br><a href="#voordeelacties">Voordeelacties</a><br><a href="#lid-worden">Lid worden</a></p></div>
-  <div><h3>Over deze versie</h3><p class="note">Eerste ontwerp voor de nieuwe website, met de inhoud van de huidige site pvcpd.nl.</p></div>
+  <div><h3>Snel naar</h3><p><a href="#agenda">Agenda</a><br><a href="#voordeelacties">Voordeelacties</a><br><a href="#lid-worden">Lid worden</a><br><a href="#privacy">Privacyverklaring</a></p></div>
+  <div><h3>Over deze versie</h3><p class="note">Eerste ontwerp voor de nieuwe website, met de inhoud van de huidige site pvcpd.nl.</p><p class="note credit">Sfeerfoto's: <a href="https://unsplash.com">Unsplash</a></p></div>
 </div></footer>
 
 <script>
@@ -479,6 +495,8 @@ const DAY=['zo','ma','di','wo','do','vr','za'];
 const DAY_L=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
 const MON_L=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const D=(y,m,d)=>new Date(y,m-1,d);
+/* sfeerfoto's per activiteit (map img/); zonder foto verschijnt een illustratie */
+const FOTO={'paaskrans':'img/paaskrans.jpg','paasei-workshop':'img/paasei-workshop.jpg','stedenreis-praag':'img/stedenreis-praag.jpg','theater-molenberg':'img/theater-molenberg.jpg','kleiduivenschieten':'img/kleiduivenschieten.jpg','herfstworkshop':'img/herfstworkshop.jpg','whiskeyproeverij':'img/whiskeyproeverij.jpg','sinterklaasfeest':'img/sinterklaasfeest.jpg','kerstworkshop':'img/kerstworkshop.jpg','klaverjassen':'img/klaverjassen.jpg'};
 const acts=[
   [D(2026,3,30),'Paaskrans decoratieworkshop','Workshop','paaskrans','Maak onder begeleiding van een bloemist je eigen paaskrans met voorjaarsbloemen, takken en decoratie. Alle materialen liggen klaar, je neemt je krans aan het eind mee naar huis.',[['19.00','Ontvangst met koffie en thee'],['19.15','Uitleg en start van de workshop'],['20.30','Pauze'],['20.45','Afwerken van je krans'],['21.30','Einde']]],
   [D(2026,3,31),'Chocolade paasei-workshop','Workshop','paasei-workshop','Leer hoe je zelf chocolade paaseieren giet, vult en versiert. Een leuke workshop voor jong en oud, en je gaat naar huis met je eigen creaties.',[['19.00','Ontvangst'],['19.15','Uitleg over werken met chocolade'],['19.30','Gieten en vullen van de eieren'],['20.45','Versieren en inpakken'],['21.30','Einde']]],
@@ -497,10 +515,10 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ev=(d,t,tag,cls,meta,href)=>`<li class="ev ${d<today?'past':''}${href?' link':''}"><div class="d">${d.getDate()}<i>${MON[d.getMonth()]}</i></div><div>${href?`<a class="t" href="#${href}">${esc(t)}</a>`:`<div class="t">${esc(t)}</div>`}<div class="m">${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}${meta?' · '+esc(meta):''}</div></div><span class="tag ${cls||esc(tag)}">${esc(tag)}</span></li>`;
 const all=[...acts.map(a=>({d:a[0],t:a[1],tag:a[2],c:''})),...kj.map(k=>({d:k[0],t:'Klaverjassen'+(k[1]?' ('+k[1].toLowerCase()+')':''),tag:'Kaartclub',c:'k',m:'De Boug, 19.00 uur'}))].sort((a,b)=>a.d-b.d);
-const news=[[D(2026,11,29),'Sinterklaas bezocht de vereniging','Op 28 november vierden we het jaarlijkse Sinterklaasfeest van de vereniging.','Feest'],
-[D(2026,11,19),'Whiskeyproeverij in november','Leden proefden op 18 november verschillende whisky\'s en kregen uitleg over herkomst en smaak.','Proeverij'],
-[D(2026,10,31),'Karten in Kardinge','Op 30 oktober gingen we karten op de baan in Kardinge, Groningen.','Uitje'],
-[D(2026,9,25),'Klaverjasseizoen 2026-2027 van start','De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.','Kaartclub']];
+const news=[[D(2026,11,29),'Sinterklaas bezocht de vereniging','Op 28 november vierden we het jaarlijkse Sinterklaasfeest van de vereniging.','Feest','sinterklaasfeest'],
+[D(2026,11,19),'Whiskeyproeverij in november','Leden proefden op 18 november verschillende whisky\'s en kregen uitleg over herkomst en smaak.','Proeverij','whiskeyproeverij'],
+[D(2026,10,31),'Karten in Kardinge','Op 30 oktober gingen we karten op de baan in Kardinge, Groningen.','Uitje','karten-kardinge'],
+[D(2026,9,25),'Klaverjasseizoen 2026-2027 van start','De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.','Kaartclub','klaverjassen']];
 const actEl=document.getElementById('acts'),fS=document.getElementById('f-soon'),fA=document.getElementById('f-all');
 const renderActs=soon=>{const l=acts.filter(a=>!soon||a[0]>=today);actEl.innerHTML=l.length?l.map(a=>ev(a[0],a[1],a[2],'','','act-'+a[3])).join(''):'<li class="ev"><div></div><div><div class="t">Geen komende activiteiten meer dit jaar</div><div class="m">Het programma voor 2027 volgt. Bekijk hieronder alvast de plannen voor 2027.</div></div></li>';fS.setAttribute('aria-pressed',soon);fA.setAttribute('aria-pressed',!soon)};
 fS.addEventListener('click',()=>renderActs(true));fA.addEventListener('click',()=>renderActs(false));
@@ -522,10 +540,11 @@ iq.addEventListener('submit',e=>{e.preventDefault();const f=['iq-n','iq-e','iq-m
 /* activiteit detail */
 const ICON={Workshop:'<path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',Reis:'<path d="M3 11 21 3l-7 18-3-7z"/>',Theater:'<path d="M4 4h16v7a8 8 0 0 1-16 0z"/><path d="M8 9h.01M16 9h.01M9 14c2 2 4 2 6 0"/>',Uitje:'<path d="M5 21V4h12l-3 4 3 4H5"/>',Proeverij:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v6M8 21h8"/>',Feest:'<circle cx="12" cy="9" r="6"/><path d="M12 15c0 3-2 3-2 6"/>',Kaartclub:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="m12 8 3 4-3 4-3-4z"/>'};
 const TINTS={Kaartclub:'#bfe6fb',Workshop:'#ffe08a',Reis:'#9be3d6',Theater:'#d9ccff',Uitje:'#c9e9a6',Proeverij:'#d9ccff',Feest:'#ffc2cf'};
-const actImg=(cat)=>`<svg class="det-img" viewBox="0 0 800 340" role="img" aria-label="Afbeelding ${esc(cat)}"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0095db"/><stop offset="1" stop-color="#0a3d66"/></linearGradient></defs><rect width="800" height="340" fill="url(#dg)"/><circle cx="640" cy="300" r="190" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="40"/><circle cx="400" cy="170" r="92" fill="${TINTS[cat]||'#bfe6fb'}"/><g transform="translate(400 170) scale(5.2) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ICON[cat]||ICON.Uitje}</g><rect x="20" y="292" width="118" height="30" rx="15" fill="#fff" fill-opacity=".9"/><text x="79" y="312" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" fill="#0a3d66">Foto volgt</text></svg>`;
-const showAct=a=>{document.getElementById('act-img').innerHTML=actImg(a[2]);document.getElementById('act-title').textContent=a[1];const d=a[0];document.getElementById('act-meta').textContent=`${a[2]} · ${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}`;document.getElementById('act-text').textContent=a[4];document.getElementById('act-prog').innerHTML=a[5].map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')};
+const actSvg=(cat)=>`<svg class="det-img" viewBox="0 0 800 340" role="img" aria-label="Afbeelding ${esc(cat)}"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0095db"/><stop offset="1" stop-color="#0a3d66"/></linearGradient></defs><rect width="800" height="340" fill="url(#dg)"/><circle cx="640" cy="300" r="190" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="40"/><circle cx="400" cy="170" r="92" fill="${TINTS[cat]||'#bfe6fb'}"/><g transform="translate(400 170) scale(5.2) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ICON[cat]||ICON.Uitje}</g><rect x="20" y="292" width="118" height="30" rx="15" fill="#fff" fill-opacity=".9"/><text x="79" y="312" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" fill="#0a3d66">Foto volgt</text></svg>`;
+const actImg=a=>{const f=FOTO[a[3].replace(/-1[56]-december$/,'')];return f?`<img class="det-img" src="${f}" alt="Sfeerfoto ${esc(a[1].toLowerCase())}" width="800" height="340">`:actSvg(a[2])};
+const showAct=a=>{document.getElementById('act-img').innerHTML=actImg(a);document.getElementById('act-title').textContent=a[1];const d=a[0];document.getElementById('act-meta').textContent=`${a[2]} · ${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}`;document.getElementById('act-text').textContent=a[4];document.getElementById('act-prog').innerHTML=a[5].map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')};
 
-document.getElementById('news').innerHTML=news.map(n=>`<article class="nw"><svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg><div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`).join('');
+document.getElementById('news').innerHTML=news.map(n=>`<article class="nw">${FOTO[n[4]]?`<img class="nwt" src="${FOTO[n[4]].replace('.jpg','-k.jpg')}" alt="" width="120" height="84" loading="lazy">`:`<svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg>`}<div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`).join('');
 
 /* nieuwsbrieven */
 {
@@ -557,28 +576,26 @@ const ibanOk=v=>{const s=v.replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[
 const form=document.getElementById('form'),err=document.getElementById('f-err'),done=document.getElementById('f-done');
 const ib=document.getElementById('f-iban');
 ib.addEventListener('blur',()=>{const s=ib.value.replace(/\s+/g,'').toUpperCase();ib.value=s.replace(/(.{4})/g,'$1 ').trim()});
-const bw=document.getElementById('f-bw'),inc=document.getElementById('f-inc'),free=document.getElementById('f-free');
-const eur=n=>'€ '+n.toFixed(2).replace('.',',');
-let own=19.8;
-const calc=()=>{const pct=+bw.value;own=39.6*(100-pct)/100;document.getElementById('c-wg').textContent=eur(39.6-own);document.getElementById('c-me').textContent=eur(own);document.getElementById('c-me2').textContent=eur(own);inc.hidden=own===0;free.hidden=own!==0};
-bw.addEventListener('change',calc);calc();
-form.addEventListener('submit',e=>{e.preventDefault();let bad=[];
-  form.querySelectorAll('input:not(#f-hp)').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok)ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
+const rh=document.getElementById('f-rh'),okb=document.getElementById('f-ok');
+/* incasso is optioneel; wie iets invult, vult alle drie de velden in */
+const wantsInc=()=>!!(ib.value.trim()||rh.value.trim()||okb.checked);
+form.addEventListener('submit',e=>{e.preventDefault();let bad=[];const inc=wantsInc();[ib,rh,okb].forEach(i=>i.required=inc);
+  form.querySelectorAll('input:not(#f-hp)').forEach(i=>{if(i.closest('[hidden]')){i.removeAttribute('aria-invalid');return}let ok=i.type==='checkbox'?(!i.required||i.checked):i.checkValidity();if(i.id==='f-iban'&&ok&&i.value.trim())ok=ibanOk(i.value);i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
   if(bad.length){err.textContent=bad.some(i=>i.id==='f-iban')&&ib.value?'Controleer je IBAN: dit nummer klopt niet.':bad.some(i=>i.id==='f-ok')&&bad.length===1?'Geef toestemming voor de automatische incasso.':'Vul de gemarkeerde velden in.';bad[0].focus();return}
   err.textContent='';const v=id=>document.getElementById(id).value.trim();
-  const data={voorletters:v('f-vl'),achternaam:v('f-an'),adres:v('f-adr'),postcode:v('f-pc').toUpperCase(),woonplaats:v('f-wp'),email:v('f-em'),telefoon:v('f-tel'),werkgever:v('f-wg'),personeelsnummer:v('f-pn'),bijdrage:bw.value,iban:own?v('f-iban'):'',rekeninghouder:own?v('f-rh'):'',machtiging:own?document.getElementById('f-ok').checked:false,website:v('f-hp')};
+  const data={voorletters:v('f-vl'),achternaam:v('f-an'),adres:v('f-adr'),postcode:v('f-pc').toUpperCase(),woonplaats:v('f-wp'),email:v('f-em'),telefoon:v('f-tel'),werkgever:v('f-wg'),personeelsnummer:v('f-pn'),iban:inc?v('f-iban'):'',rekeninghouder:inc?v('f-rh'):'',machtiging:inc&&okb.checked,website:v('f-hp')};
   const btn=document.getElementById('f-send');btn.disabled=true;btn.textContent='Bezig met versturen…';
   fetch('/api/aanmelden',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw new Error(j.fout||'')}))
-  .then(()=>{document.getElementById('f-sum').textContent=`${data.voorletters} ${data.achternaam}, je aanmelding is ontvangen. De ledenadministratie verwerkt hem en stuurt je daarna een bevestiging per e-mail. ${own?`Je eigen deel van ${eur(own)} wordt één keer per jaar afgeschreven van ${ib.value} (${data.rekeninghouder}).`:'Je werkgever betaalt je hele contributie.'}`;
+  .then(()=>{document.getElementById('f-sum').textContent=`${data.voorletters} ${data.achternaam}, je aanmelding is ontvangen. De ledenadministratie verwerkt hem en stuurt je daarna een bevestiging per e-mail. ${inc?`Je hebt een machtiging afgegeven voor automatische incasso van ${ib.value} (${data.rekeninghouder}).`:''}`;
     form.hidden=true;done.hidden=false;done.scrollIntoView({block:'center'})})
   .catch(x=>{err.textContent=`Het versturen is niet gelukt${x.message?` (${x.message})`:''}. Probeer het later opnieuw of mail naar secretariaat@pvcpd.nl.`})
   .finally(()=>{btn.disabled=false;btn.textContent='Aanmelden'})});
-document.getElementById('f-again').addEventListener('click',()=>{form.reset();calc();form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));done.hidden=true;form.hidden=false});
+document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));done.hidden=true;form.hidden=false});
 
 
 /* routing */
-const pages=['home','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact'];
+const pages=['home','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact','privacy'];
 const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const p=act?'act':pages.includes(h)?h:'home';[...pages,'act'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }
