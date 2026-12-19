@@ -27,6 +27,10 @@ Zonder `AANMELD_VAN` wordt verstuurd vanaf `onboarding@resend.dev`. Dat werkt al
 
 Na het wijzigen van een variabele: **Deployments → … → Redeploy**.
 
+## Foto's
+
+Sfeerfoto's staan in de map `img/` (rechtenvrij, van [Unsplash](https://unsplash.com/license)). Per activiteit staat in `index.html` een regel in `FOTO`; een activiteit zonder foto krijgt een illustratie. Eigen foto vervangen: zet een nieuwe `.jpg` met dezelfde naam in `img/` (liefst 1200 × 700 pixels). Bij de nieuwsberichten wordt de kleine versie `naam-k.jpg` gebruikt.
+
 ## Let op
 
 Het ideeënformulier en de nieuwsbriefaanmelding controleren alleen de invoer en versturen nog niets.
