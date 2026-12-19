@@ -46,7 +46,7 @@ nav a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var
 .x-unused{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8fd6fa,#0095db 60%,#007dbc);opacity:.18;pointer-events:none}
 .hero .wrap,.pagehead .wrap{position:relative;z-index:1}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero-ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 10px 30px rgba(0,61,102,.18)}
+.mark{width:100%;max-width:260px;justify-self:end;display:block}
 .show{min-width:0;border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
@@ -199,7 +199,7 @@ footer a{color:#fff}
 footer h3{font-size:17px;margin-bottom:8px}
 .note{font-size:14px;color:var(--soft)}
 footer .note{color:#c9d6ee}
-@media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto)}.hero-ph{aspect-ratio:16/9}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.det{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto)}.mark{max-width:150px;order:-1;justify-self:start}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -4px;scrollbar-width:none}nav a{flex:none}.facts{gap:8px}.facts div{padding:12px 10px}.facts span{font-size:13px}.err:empty{display:none}.ev{grid-template-columns:56px minmax(0,1fr)}.ev .d{width:56px}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.facts b{font-size:24px}nav a{padding:8px 9px;font-size:15px}.bar{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){.btn,.co,.what span{transition:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -209,9 +209,6 @@ footer .note{color:#c9d6ee}
 .slide.ph::after{display:none}
 img.nwt{object-fit:cover;background:var(--sky)}
 img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
-.pagehead .hi{display:none}
-@media(min-width:901px){.pagehead.ph .wrap{padding-right:44%}.pagehead.ph .hi{display:block;position:absolute;inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}}
-@media(max-width:900px){.pagehead.ph .hi{display:block;width:100%;max-width:1080px;margin:0 auto 14px;height:150px;object-fit:cover;border-radius:16px}}
 @media(max-width:600px){.slide.ph{padding:150px 20px 20px}.slide .sp{inset:0 0 auto 0;width:100%;height:140px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}}
 .credit{font-size:13px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -246,7 +243,13 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
       <p style="margin-top:14px">Wij zijn de personeelsvereniging van Chemiepark Delfzijl. Met ruim 1000 leden en oud-medewerkers organiseren we het hele jaar uitjes, workshops, feesten en een kaartclub, en krijg je met je ledenpas korting bij bedrijven in de regio.</p>
       <div class="btns"><a class="btn" href="#lid-worden">Aanmelden als lid</a><a class="btn ghost" style="color:var(--ink)" href="#agenda">Bekijk de agenda</a></div>
     </div>
-    <img class="hero-ph" src="img/home.jpg" alt="Een groep collega's arm in arm aan het water" width="1200" height="700">
+    <svg class="mark" viewBox="0 0 400 320" role="img" aria-label="Logo Chemie Park Delfzijl">
+      <defs><radialGradient id="ball" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#9fdcfb"/><stop offset=".45" stop-color="#0095db"/><stop offset="1" stop-color="#005f8f"/></radialGradient></defs>
+      <circle cx="200" cy="160" r="150" fill="var(--bg)" opacity=".7"/>
+      <g stroke="#0d1117" stroke-width="3" stroke-linecap="round"><path d="M8 160H62M338 160H392M200 4V52M200 268V316"/></g>
+      <g fill="none" stroke="#0095db" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"><path d="M162 92H118L78 160L118 228H162"/><path d="M238 92H282L322 160L282 228H238"/></g>
+      <circle cx="200" cy="160" r="40" fill="url(#ball)"/><ellipse cx="186" cy="144" rx="12" ry="8" fill="#fff" opacity=".75" transform="rotate(-30 186 144)"/>
+    </svg>
 
   </div></div>
   <div class="band" style="padding-bottom:0"><div class="wrap">
@@ -286,7 +289,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- ACTIVITEITEN -->
 <section class="page" id="p-agenda">
-  <div class="pagehead band ph"><img class="hi" src="img/agenda.jpg" alt=""><div class="wrap"><h1>Agenda 2026</h1><p>Van workshops tot een stedenreis: hier vind je alles wat de vereniging dit jaar organiseert. Aanmelden gaat via de uitnodiging per activiteit.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Agenda 2026</h1><p>Van workshops tot een stedenreis: hier vind je alles wat de vereniging dit jaar organiseert. Aanmelden gaat via de uitnodiging per activiteit.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div>
       <h2>Kalender</h2>
@@ -318,7 +321,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- NIEUWSBRIEVEN -->
 <section class="page" id="p-nieuwsbrieven">
-  <div class="pagehead band ph"><img class="hi" src="img/nieuwsbrieven.jpg" alt=""><div class="wrap"><h1>Nieuwsbrieven</h1><p>Hier vind je alle nieuwsbrieven van de personeelsvereniging terug, met het laatste nieuws, terugblikken en de agenda.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Nieuwsbrieven</h1><p>Hier vind je alle nieuwsbrieven van de personeelsvereniging terug, met het laatste nieuws, terugblikken en de agenda.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div class="col">
       <h2>Archief</h2>
@@ -340,7 +343,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- KLAVERJASSEN -->
 <section class="page" id="p-klaverjassen">
-  <div class="pagehead band ph"><img class="hi" src="img/klaverjassen.jpg" alt=""><div class="wrap"><h1>Klaverjassen seizoen 2026-2027</h1><p>De kaartclub speelt in wijkcentrum De Boug in Delfzijl. Iedereen is welkom, ook niet-leden.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Klaverjassen seizoen 2026-2027</h1><p>De kaartclub speelt in wijkcentrum De Boug in Delfzijl. Iedereen is welkom, ook niet-leden.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div>
       <h2>Speeldata</h2>
@@ -365,7 +368,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- VOORDEELACTIES -->
 <section class="page" id="p-voordeelacties">
-  <div class="pagehead band ph"><img class="hi" src="img/voordeelacties.jpg" alt=""><div class="wrap"><h1>Voordeelacties</h1><p>Met je ledenpas krijg je korting bij deze bedrijven in de regio. De voorwaarden verschillen per bedrijf.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Voordeelacties</h1><p>Met je ledenpas krijg je korting bij deze bedrijven in de regio. De voorwaarden verschillen per bedrijf.</p></div></div>
   <div class="band"><div class="wrap">
     <div class="pgrid" id="partners"></div>
     <div class="panel" style="margin-top:22px"><h3>Goed om te weten</h3><p>Laat bij het afrekenen altijd je ledenpas zien. De pas is alleen voor leden en hun huisgenoten. Het AVIA-tankpasje (ODN) valt niet onder de voordelen.</p></div>
@@ -374,7 +377,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- BESTUUR -->
 <section class="page" id="p-bestuur">
-  <div class="pagehead band ph"><img class="hi" src="img/bestuur.jpg" alt=""><div class="wrap"><h1>Het bestuur</h1><p>Het bestuur bestaat uit vrijwilligers van het Chemiepark. Er zijn drie plekken vrij, waaronder die van voorzitter.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Het bestuur</h1><p>Het bestuur bestaat uit vrijwilligers van het Chemiepark. Er zijn drie plekken vrij, waaronder die van voorzitter.</p></div></div>
   <div class="band"><div class="wrap">
     <div class="people" id="board"></div>
     <div class="panel" style="margin-top:22px"><h3>Kom ons versterken</h3><p>Lijkt het je leuk om mee te denken over activiteiten en de vereniging? We zoeken een voorzitter en twee bestuursleden. Mail naar secretariaat@pvcpd.nl.</p></div>
@@ -383,7 +386,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- LID WORDEN -->
 <section class="page" id="p-lid-worden">
-  <div class="pagehead band ph"><img class="hi" src="img/lid-worden.jpg" alt=""><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Als lid doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Lid worden</h1><p>Werk je op het Chemiepark Delfzijl? Als lid doe je mee aan alle activiteiten en krijg je korting bij onze partners.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div>
       <h2 id="aanmelden">Aanmelden en machtigen</h2>
@@ -424,7 +427,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- CONTACT -->
 <section class="page" id="p-contact">
-  <div class="pagehead band ph"><img class="hi" src="img/contact.jpg" alt=""><div class="wrap"><h1>Contact</h1><p>Vragen, ideeën of je aanmeldformulier? Het secretariaat helpt je graag.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Contact</h1><p>Vragen, ideeën of je aanmeldformulier? Het secretariaat helpt je graag.</p></div></div>
   <div class="band"><div class="wrap grid2">
     <div class="panel"><h3>Personeelsvereniging Chemiepark Delfzijl</h3><dl class="kv">
       <dt>Adres</dt><dd>Oosterhorn 4<br>9936 HD Delfzijl</dd>
