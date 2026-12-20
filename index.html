@@ -425,10 +425,10 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
 
 <!-- BESTUUR -->
 <section class="page" id="p-bestuur">
-  <div class="pagehead band"><div class="wrap"><h1>Het bestuur</h1><p>Het bestuur bestaat uit vrijwilligers van het Chemiepark. Er zijn drie plekken vrij, waaronder die van voorzitter.</p></div></div>
+  <div class="pagehead band"><div class="wrap"><h1>Het bestuur</h1><p>Het bestuur bestaat uit vrijwilligers van het Chemiepark. Er is één plek vrij: die van 2e penningmeester.</p></div></div>
   <div class="band"><div class="wrap">
     <div class="people" id="board"></div>
-    <div class="panel" style="margin-top:22px"><h3>Kom ons versterken</h3><p>Lijkt het je leuk om mee te denken over activiteiten en de vereniging? We zoeken een voorzitter en twee bestuursleden. Mail naar secretariaat@pvcpd.nl.</p></div>
+    <div class="panel" style="margin-top:22px"><h3>Kom ons versterken</h3><p>Lijkt het je leuk om mee te denken over activiteiten en de vereniging? We zoeken een 2e penningmeester. Mail naar secretariaat@pvcpd.nl.</p></div>
   </div></div>
 </section>
 
@@ -553,7 +553,7 @@ const partners=[['Atelier van Hulsen','Zeerijp','atelier-van-hulsen'],['Bakker B
 const doc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
 const sorted=[...partners].sort((a,b)=>a[0].localeCompare(b[0],'nl'));
 document.getElementById('partners').innerHTML=`<ul class="pl">${sorted.map(p=>`<li><div><b>${esc(p[0])}</b>${p[1]!=='Regio'?`<small>${esc(p[1])}</small>`:''}</div><a href="/voorwaarden/${p[2]}.pdf" target="_blank" rel="noopener" aria-label="Voorwaarden ${esc(p[0])} (PDF)">${doc}Voorwaarden</a></li>`).join('')}</ul>`;
-const board=[['Voorzitter',null],['Secretaris','G. Bulthuis'],['2e secretaris','A. van Vliet'],['Penningmeester','K. Vos'],['2e penningmeester','P. Bakker'],['Bestuurslid','P. Nolden'],['Bestuurslid','S. van Eerden'],['Bestuurslid','J. van der Laan'],['Bestuurslid',null],['Bestuurslid',null]];
+const board=[['Voorzitter','Pieter Bakker'],['1e secretaris','Ger Bulthuis'],['2e secretaris','Sander van Eerden'],['1e penningmeester','Kevin Vos'],['2e penningmeester',null],['Bestuurslid','Wim Kuiper'],['Bestuurslid','Hilda Godlieb'],['Bestuurslid','Martin Nienhuis']];
 document.getElementById('board').innerHTML=board.map(b=>`<div class="person ${b[1]?'':'vac'}"><div class="r">${esc(b[0])}</div><b>${b[1]?esc(b[1]):'Vacature'}</b></div>`).join('');
 
 /* ideeen en vragen */
