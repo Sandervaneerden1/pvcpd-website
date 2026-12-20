@@ -119,7 +119,10 @@ nav a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var
 .nbl a:hover b,.nbl a:hover .pdf{text-decoration:underline;color:var(--blue)}
 .nbl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .news{border-top:1px solid var(--line)}
-.nw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.nw{border-bottom:1px solid var(--line)}
+.nw>a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;color:inherit;text-decoration:none}
+.nw>a:hover h3{color:var(--blue);text-decoration:underline}
+.art-body p{font-size:17px;line-height:1.6}
 .nwt{display:block;width:120px;height:84px;border-radius:12px}
 .nw time{font-size:14px;color:var(--soft)}
 .nwm{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -353,6 +356,18 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
   </div></div>
 </section>
 
+<!-- NIEUWSARTIKEL -->
+<section class="page" id="p-artikel">
+  <div class="band"><div class="wrap" style="max-width:800px">
+    <a class="back" href="#nieuws">&#8249; Terug naar het nieuws</a>
+    <div id="art-img" style="margin-top:14px"></div>
+    <h1 id="art-title" style="margin-top:22px"></h1>
+    <p class="det-meta" id="art-meta"></p>
+    <div class="art-body" id="art-body"></div>
+    <div class="btns" style="margin-top:18px"><a class="btn" id="art-link" href="#"></a></div>
+  </div></div>
+</section>
+
 <!-- NIEUWSBRIEVEN -->
 <section class="page" id="p-nieuwsbrieven">
   <div class="pagehead band"><div class="wrap"><h1>Nieuwsbrieven</h1><p>Hier vind je alle nieuwsbrieven van de personeelsvereniging terug, met het laatste nieuws, terugblikken en de agenda.</p></div></div>
@@ -522,12 +537,13 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ev=(d,t,tag,cls,meta,href)=>`<li class="ev ${d<today?'past':''}${href?' link':''}"><div class="d">${d.getDate()}<i>${MON[d.getMonth()]}</i></div><div>${href?`<a class="t" href="#${href}">${esc(t)}</a>`:`<div class="t">${esc(t)}</div>`}<div class="m">${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}${meta?' · '+esc(meta):''}</div></div><span class="tag ${cls||esc(tag)}">${esc(tag)}</span></li>`;
 const all=[...acts.map(a=>({d:a[0],t:a[1],tag:a[2],c:''})),...kj.map(k=>({d:k[0],t:'Klaverjassen'+(k[1]?' ('+k[1].toLowerCase()+')':''),tag:'Kaartclub',c:'k',m:'De Boug, 19.00 uur'}))].sort((a,b)=>a.d-b.d);
-const news=[[D(2026,11,29),'Sinterklaas bezocht de vereniging','Op 28 november vierden we het jaarlijkse Sinterklaasfeest van de vereniging.','Feest','sinterklaasfeest'],
-[D(2026,11,19),'Whiskeyproeverij in november','Leden proefden op 18 november verschillende whisky\'s en kregen uitleg over herkomst en smaak.','Proeverij','whiskeyproeverij'],
-[D(2026,10,31),'Karten in Kardinge','Op 30 oktober gingen we karten op de baan in Kardinge, Groningen.','Uitje','karten-kardinge'],
-[D(2026,9,25),'Klaverjasseizoen 2026-2027 van start','De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.','Kaartclub','klaverjassen'],
-[D(2026,7,5),'Kleiduivenschieten met barbecue','Op 4 juli schoten leden onder begeleiding van instructeurs op vijf banen in Meedhuizen, met daarna een barbecue bij het clubhuis.','Uitje','kleiduivenschieten'],
-[D(2026,6,1),'Terugblik op de reis naar Praag','Van 28 tot en met 31 mei bezochten 48 deelnemers Praag, met onder meer een stadswandeling, een fietstocht en een rondvaart over de Moldau.','Reis','stedenreis-praag']];
+const news=[
+[D(2026,11,29),"Sinterklaas bezocht de vereniging","Op 28 november vierden we het jaarlijkse Sinterklaasfeest van de vereniging.","Feest","sinterklaasfeest","sinterklaasfeest-2026",["Op zaterdag 28 november vierde de personeelsvereniging het jaarlijkse Sinterklaasfeest voor leden en hun kinderen.", "Sinterklaas kwam met zijn Pieten op bezoek, en alle kinderen mochten even bij de Sint langs."],["Bekijk de activiteit", "#act-sinterklaasfeest"]],
+[D(2026,11,19),"Whiskeyproeverij in november","Leden proefden op 18 november verschillende whisky's en kregen uitleg over herkomst en smaak.","Proeverij","whiskeyproeverij","whiskeyproeverij-2026",["Op 18 november organiseerde de vereniging een whiskeyproeverij. De deelnemers proefden verschillende whisky's.", "Bij elke whisky kregen ze uitleg over de herkomst, het maakproces en de smaak."],["Bekijk de activiteit", "#act-whiskeyproeverij"]],
+[D(2026,10,31),"Karten in Kardinge","Op 30 oktober gingen we karten op de baan in Kardinge, Groningen.","Uitje","karten-kardinge","karten-kardinge-2026",["Op vrijdag 30 oktober gingen leden karten op de kartbaan in Kardinge in Groningen.", "Na de trainingsrondes streden de deelnemers in een race om de eerste plaats."],["Bekijk de activiteit", "#act-karten-kardinge"]],
+[D(2026,9,25),"Klaverjasseizoen 2026-2027 van start","De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.","Kaartclub","klaverjassen","klaverjasseizoen-2026-2027",["Op 24 september is de kaartclub weer begonnen met het nieuwe klaverjasseizoen. Er wordt gespeeld in wijkcentrum De Boug aan Tichelwerk 19 in Delfzijl, vanaf 19.00 uur.", "De inleg voor het hele seizoen is € 15 voor leden van de personeelsvereniging en € 25 voor niet-leden. Je hoeft geen kampioen te zijn, maar het helpt als je de spelregels een beetje kent.", "Nieuwe spelers zijn nog steeds welkom."],["Speeldata en inleg", "#klaverjassen"]],
+[D(2026,7,5),"Kleiduivenschieten met barbecue","Op 4 juli schoten leden onder begeleiding van instructeurs op vijf banen in Meedhuizen, met daarna een barbecue bij het clubhuis.","Uitje","kleiduivenschieten","kleiduivenschieten-2026",["Op zaterdag 4 juli stond een nieuwe activiteit op het programma: kleiduivenschieten met aansluitend een barbecue. Met een mooie opkomst vanuit ons ledenbestand verzamelden we ons vanaf drie uur bij de sportschietaccommodatie in Meedhuizen.", "Op het ruim 7 hectare grote terrein werden we uitgedaagd op vijf verschillende schietbanen. Hoewel de weersvoorspellingen er goed uitzagen, werden we bij aanvang toch verrast door een lichte miezerbui. Dat mocht de pret natuurlijk niet drukken. Vol enthousiasme namen we het dubbelloops jachtgeweer ter hand en probeerden we zoveel mogelijk kleiduiven uit de lucht te schieten.", "In groepjes van vier à vijf deelnemers werden we begeleid door ervaren instructeurs. Op iedere baan kregen we nieuwe tips en technieken aangereikt, waardoor iedereen zijn vaardigheden verder kon ontwikkelen. Na het laatste schot kon iedere deelnemer terugkijken op een unieke en leerzame ervaring.", "Terug bij het clubhuis stond een heerlijke barbecue op ons te wachten, met royale vleesschalen van de lokale slager. Onder het genot van een hapje en een drankje werden de scorekaarten vergeleken, met enige gezonde rivaliteit, en werd er enthousiast nagepraat over de belevenissen van de middag.", "Dankzij de vele positieve reacties kunnen we als vereniging terugkijken op een zeer geslaagde dag. Wat het bestuur betreft krijgt deze activiteit volgend jaar dan ook zeker een vervolg."],["Nieuwsbrief augustus 2026 (PDF)", "/nieuwsbrieven/nieuwsbrief-2026-augustus.pdf"]],
+[D(2026,6,1),"Terugblik op de reis naar Praag","Van 28 tot en met 31 mei bezochten 48 deelnemers Praag, met onder meer een stadswandeling, een fietstocht en een rondvaart over de Moldau.","Reis","stedenreis-praag","reis-praag-2026",["Van 28 tot en met 31 mei reisde een enthousiaste groep van 48 deelnemers af naar het prachtige Praag. Ondanks een lange heenreis kon de reis bij aankomst direct beginnen met het ontdekken van de gezellige stad.", "Tijdens het verblijf was er voor iedereen genoeg te beleven. De deelnemers konden kiezen uit verschillende activiteiten, zoals een stadswandeling met gids, een fietstocht of het op eigen gelegenheid verkennen van de vele bezienswaardigheden. Ook de gezamenlijke rondvaart over de Moldau was een groot succes en werd door velen als één van de hoogtepunten van de reis ervaren.", "Het mooie weer, de gezellige terrasjes en vooral de goede sfeer binnen de groep maakten het tot een onvergetelijk weekend. We kijken dan ook terug op een zeer geslaagde PV CPD-reis en bedanken alle deelnemers voor hun enthousiaste bijdrage aan deze mooie dagen."],["Nieuwsbrief augustus 2026 (PDF)", "/nieuwsbrieven/nieuwsbrief-2026-augustus.pdf"]]];
 const actEl=document.getElementById('acts'),fS=document.getElementById('f-soon'),fA=document.getElementById('f-all');
 const renderActs=soon=>{const l=acts.filter(a=>!soon||a[0]>=today);actEl.innerHTML=l.length?l.map(a=>ev(a[0],a[1],a[2],'','','act-'+a[3])).join(''):'<li class="ev"><div></div><div><div class="t">Geen komende activiteiten meer dit jaar</div><div class="m">Het programma voor 2027 volgt. Bekijk hieronder alvast de plannen voor 2027.</div></div></li>';fS.setAttribute('aria-pressed',soon);fA.setAttribute('aria-pressed',!soon)};
 fS.addEventListener('click',()=>renderActs(true));fA.addEventListener('click',()=>renderActs(false));
@@ -553,7 +569,8 @@ const actSvg=(cat)=>`<svg class="det-img" viewBox="0 0 800 340" role="img" aria-
 const actImg=a=>{const f=FOTO[a[3].replace(/-1[56]-december$/,'')];return f?`<img class="det-img" src="${f}" alt="Sfeerfoto ${esc(a[1].toLowerCase())}" width="800" height="340">`:actSvg(a[2])};
 const showAct=a=>{document.getElementById('act-img').innerHTML=actImg(a);document.getElementById('act-title').textContent=a[1];const d=a[0];document.getElementById('act-meta').textContent=`${a[2]} · ${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}`;document.getElementById('act-text').textContent=a[4];document.getElementById('act-prog').innerHTML=a[5].map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')};
 
-const nwHtml=n=>`<article class="nw">${FOTO[n[4]]?`<img class="nwt" src="${FOTO[n[4]].replace('.jpg','-k.jpg')}" alt="" width="120" height="84" loading="lazy">`:`<svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg>`}<div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`;
+const showArt=n=>{document.getElementById('art-img').innerHTML=FOTO[n[4]]?`<img class="det-img" src="${FOTO[n[4]]}" alt="Sfeerfoto ${esc(n[1].toLowerCase())}" width="800" height="340">`:actSvg(n[3]);document.getElementById('art-title').textContent=n[1];const d=n[0];document.getElementById('art-meta').textContent=`${n[3]} · ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}`;document.getElementById('art-body').innerHTML=n[6].map(t=>`<p>${esc(t)}</p>`).join('');const l=document.getElementById('art-link');l.textContent=n[7][0];l.href=n[7][1];if(n[7][1].endsWith('.pdf')){l.target='_blank';l.rel='noopener'}else{l.removeAttribute('target');l.removeAttribute('rel')}};
+const nwHtml=n=>`<article class="nw"><a href="#nieuws-${n[5]}">${FOTO[n[4]]?`<img class="nwt" src="${FOTO[n[4]].replace('.jpg','-k.jpg')}" alt="" width="120" height="84" loading="lazy">`:`<svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg>`}<div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></a></article>`;
 document.getElementById('news').innerHTML=news.slice(0,3).map(nwHtml).join('');
 document.getElementById('news-all').innerHTML=news.map(nwHtml).join('');
 
@@ -607,7 +624,7 @@ document.getElementById('f-again').addEventListener('click',()=>{form.reset();fo
 
 /* routing */
 const pages=['home','nieuws','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact','privacy'];
-const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const p=act?'act':pages.includes(h)?h:'home';[...pages,'act'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p==='nieuws'?'home':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const art=h.startsWith('nieuws-')&&news.find(n=>'nieuws-'+n[5]===h);if(art)showArt(art);const p=act?'act':art?'artikel':pages.includes(h)?h:'home';[...pages,'act','artikel'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p==='nieuws'||p==='artikel'?'home':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }
 </script>
