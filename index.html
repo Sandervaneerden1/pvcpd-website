@@ -433,7 +433,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn" type="submit" id="f-send">Aanmelden</button>
         <p class="note" style="margin-top:10px">Lees in onze <a href="#privacy">privacyverklaring</a> wat we met je gegevens doen.</p>
-        <p class="note" style="margin-top:10px">Liever op papier? Download het <a href="https://www.pvcpd.nl">aanmeldformulier (PDF)</a> en doe het in de rode bus bij loge 3.</p>
+        <p class="note" style="margin-top:10px">Liever op papier? Download het <a href="/documenten/aanmeldformulier-en-machtiging.pdf" target="_blank" rel="noopener">aanmeldformulier (PDF)</a> en doe het in de rode bus bij loge 3.</p>
       </form>
       <div class="panel done" id="f-done" hidden><h3>Bedankt voor je aanmelding</h3><p id="f-sum"></p><p class="note">Vragen over je aanmelding? Mail naar secretariaat@pvcpd.nl.</p><button class="btn ghost" type="button" id="f-again" style="color:var(--blue)">Nieuw formulier</button></div>
     </div>
@@ -523,10 +523,10 @@ const renderActs=soon=>{const l=acts.filter(a=>!soon||a[0]>=today);actEl.innerHT
 fS.addEventListener('click',()=>renderActs(true));fA.addEventListener('click',()=>renderActs(false));
 renderActs(true);
 document.getElementById('kdates').innerHTML=kj.map(k=>`<div class="${k[1]&&k[1]!=='Laatste avond'?'x':''} ${k[0]<today?'past':''}"><b>${k[0].getDate()} ${MON[k[0].getMonth()]}</b><span>${k[0].getFullYear()}${k[1]?' · '+esc(k[1].toLowerCase()):''}</span></div>`).join('');
-const partners=[['Atelier van Hulsen','Zeerijp'],['Bakker Bloem','Delfzijl'],['BMN Bouwmaterialen','Regio'],['De Zwaan Bloemen en Decoratie','Appingedam'],['Delftechniek','Delfzijl'],['Delken Witgoed','Delfzijl'],['Feestverhuur Eemsdelta','Eemsdelta'],['Greving & Greving Opticiens','Regio'],['Kantoor & Kopie','Delfzijl'],['Lambeck Tweewielers','Appingedam'],['OJE Electronics','Delfzijl'],['Restaurant Gooday','Appingedam'],['Rozema Coatings','Regio'],['Slagerij Cramer','Delfzijl'],['Smitsport','Delfzijl']];
+const partners=[['Atelier van Hulsen','Zeerijp','atelier-van-hulsen'],['Bakker Bloem','Delfzijl','bakker-bloem'],['BMN Bouwmaterialen','Regio','bmn-bouwmaterialen'],['De Zwaan Bloemen en Decoratie','Appingedam','de-zwaan-bloemen'],['Delftechniek','Delfzijl','delftechniek'],['Delken Witgoed','Delfzijl','delken-witgoed'],['Feestverhuur Eemsdelta','Eemsdelta','feestverhuur-eemsdelta'],['Greving & Greving Opticiens','Regio','greving-greving-opticiens'],['Kantoor & Kopie','Delfzijl','kantoor-kopie'],['Lambeck Tweewielers','Appingedam','lambeck-tweewielers'],['OJE Electronics','Delfzijl','oje-electronics'],['Restaurant Gooday','Appingedam','restaurant-gooday'],['Rozema Coatings','Regio','rozema-coatings'],['Slagerij Cramer','Delfzijl','slagerij-cramer'],['Smitsport','Delfzijl','smitsport']];
 const doc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
 const sorted=[...partners].sort((a,b)=>a[0].localeCompare(b[0],'nl'));
-document.getElementById('partners').innerHTML=`<ul class="pl">${sorted.map(p=>`<li><div><b>${esc(p[0])}</b>${p[1]!=='Regio'?`<small>${esc(p[1])}</small>`:''}</div><a href="https://www.pvcpd.nl">${doc}Voorwaarden</a></li>`).join('')}</ul>`;
+document.getElementById('partners').innerHTML=`<ul class="pl">${sorted.map(p=>`<li><div><b>${esc(p[0])}</b>${p[1]!=='Regio'?`<small>${esc(p[1])}</small>`:''}</div><a href="/voorwaarden/${p[2]}.pdf" target="_blank" rel="noopener" aria-label="Voorwaarden ${esc(p[0])} (PDF)">${doc}Voorwaarden</a></li>`).join('')}</ul>`;
 const board=[['Voorzitter',null],['Secretaris','G. Bulthuis'],['2e secretaris','A. van Vliet'],['Penningmeester','K. Vos'],['2e penningmeester','P. Bakker'],['Bestuurslid','P. Nolden'],['Bestuurslid','S. van Eerden'],['Bestuurslid','J. van der Laan'],['Bestuurslid',null],['Bestuurslid',null]];
 document.getElementById('board').innerHTML=board.map(b=>`<div class="person ${b[1]?'':'vac'}"><div class="r">${esc(b[0])}</div><b>${b[1]?esc(b[1]):'Vacature'}</b></div>`).join('');
 
