@@ -351,7 +351,6 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
     <div class="col">
       <h2>Archief</h2>
       <div id="nb"></div>
-      <p class="note">Voorbeeldinhoud: hier komen jullie eigen nieuwsbrieven als PDF.</p>
     </div>
     <div class="col">
       <h2>Nieuwsbrief ontvangen?</h2>
@@ -547,10 +546,10 @@ document.getElementById('news').innerHTML=news.map(n=>`<article class="nw">${FOT
 
 /* nieuwsbrieven */
 {
-const nbs=[[2026,'December','Sinterklaasfeest, kerstworkshops en de klaverjasdata'],[2026,'September','Terugblik op het kleiduivenschieten en karten in Kardinge'],[2026,'Juni','Verslag van de stedenreis naar Praag'],[2026,'Maart','Paasworkshops en het programma voor 2026'],[2025,'December','Terugblik op 2025 en het Sinterklaasfeest'],[2025,'September','Najaarsprogramma en nieuwe voordeelpartners']];
+const nbs=[[2026,'Augustus','Terugblik op de reis naar Praag en het kleiduivenschieten, en het programma voor de rest van het jaar','nieuwsbrief-2026-augustus'],[2026,'Maart','Contributie voor gepensioneerden, de stedentrip naar Praag en het activiteitenprogramma','nieuwsbrief-2026-maart']];
 const nbDoc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
 const years=[...new Set(nbs.map(n=>n[0]))];
-document.getElementById('nb').innerHTML=years.map(y=>`<div class="nby"><h3>${y}</h3><ul class="nbl">${nbs.filter(n=>n[0]===y).map(n=>`<li><div><b>Nieuwsbrief ${esc(n[1].toLowerCase())} ${y}</b><small>${esc(n[2])}</small></div><a href="https://www.pvcpd.nl">${nbDoc}PDF</a></li>`).join('')}</ul></div>`).join('');
+document.getElementById('nb').innerHTML=years.map(y=>`<div class="nby"><h3>${y}</h3><ul class="nbl">${nbs.filter(n=>n[0]===y).map(n=>`<li><div><b>Nieuwsbrief ${esc(n[1].toLowerCase())} ${y}</b><small>${esc(n[2])}</small></div><a href="/nieuwsbrieven/${n[3]}.pdf" target="_blank" rel="noopener" aria-label="Nieuwsbrief ${esc(n[1].toLowerCase())} ${y} (PDF)">${nbDoc}PDF</a></li>`).join('')}</ul></div>`).join('');
 const nbf=document.getElementById('nbf'),nbe=document.getElementById('nb-em');
 nbf.addEventListener('submit',e=>{e.preventDefault();const ok=nbe.checkValidity()&&nbe.value.trim();nbe.setAttribute('aria-invalid',!ok);document.getElementById('nb-err').textContent=ok?'':'Vul een geldig e-mailadres in.';document.getElementById('nb-ok').hidden=!ok;if(ok)nbe.value=''});
 }
