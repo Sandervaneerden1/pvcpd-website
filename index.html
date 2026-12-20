@@ -272,7 +272,7 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
       <h2>Nieuws</h2>
       <div class="news" id="news"></div>
       <p class="note" style="margin-top:8px">Voorbeeldberichten op basis van de activiteiten van dit jaar, met sfeerfoto's. Eigen foto's van de activiteiten kunnen deze later vervangen.</p>
-      <div class="btns" style="margin-top:6px"><a class="btn ghost" style="color:var(--blue)" href="#nieuwsbrieven">Alle nieuwsbrieven</a></div>
+      <div class="btns" style="margin-top:6px"><a class="btn ghost" style="color:var(--blue)" href="#nieuws">Meer nieuws</a></div>
     </div>
     <div class="col">
       <h2>Ideeën en vragen</h2>
@@ -342,6 +342,14 @@ img.det-img{aspect-ratio:800/340;object-fit:cover;background:var(--sky)}
         <div class="panel"><h3>Aanmelden</h3><p>Leden krijgen een uitnodiging per e-mail. Vragen? Mail naar secretariaat@pvcpd.nl.</p><a class="btn" href="#contact">Contact</a></div>
       </aside>
     </div>
+  </div></div>
+</section>
+
+<!-- NIEUWS -->
+<section class="page" id="p-nieuws">
+  <div class="pagehead band"><div class="wrap"><h1>Nieuws</h1><p>Alle berichten over activiteiten en de vereniging. De uitgebreide verslagen lees je in de <a href="#nieuwsbrieven" style="color:inherit">nieuwsbrieven</a>.</p></div></div>
+  <div class="band"><div class="wrap" style="max-width:760px">
+    <div class="news" id="news-all"></div>
   </div></div>
 </section>
 
@@ -517,7 +525,9 @@ const all=[...acts.map(a=>({d:a[0],t:a[1],tag:a[2],c:''})),...kj.map(k=>({d:k[0]
 const news=[[D(2026,11,29),'Sinterklaas bezocht de vereniging','Op 28 november vierden we het jaarlijkse Sinterklaasfeest van de vereniging.','Feest','sinterklaasfeest'],
 [D(2026,11,19),'Whiskeyproeverij in november','Leden proefden op 18 november verschillende whisky\'s en kregen uitleg over herkomst en smaak.','Proeverij','whiskeyproeverij'],
 [D(2026,10,31),'Karten in Kardinge','Op 30 oktober gingen we karten op de baan in Kardinge, Groningen.','Uitje','karten-kardinge'],
-[D(2026,9,25),'Klaverjasseizoen 2026-2027 van start','De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.','Kaartclub','klaverjassen']];
+[D(2026,9,25),'Klaverjasseizoen 2026-2027 van start','De kaartclub is op 24 september weer begonnen in De Boug. Nieuwe spelers zijn nog steeds welkom.','Kaartclub','klaverjassen'],
+[D(2026,7,5),'Kleiduivenschieten met barbecue','Op 4 juli schoten leden onder begeleiding van instructeurs op vijf banen in Meedhuizen, met daarna een barbecue bij het clubhuis.','Uitje','kleiduivenschieten'],
+[D(2026,6,1),'Terugblik op de reis naar Praag','Van 28 tot en met 31 mei bezochten 48 deelnemers Praag, met onder meer een stadswandeling, een fietstocht en een rondvaart over de Moldau.','Reis','stedenreis-praag']];
 const actEl=document.getElementById('acts'),fS=document.getElementById('f-soon'),fA=document.getElementById('f-all');
 const renderActs=soon=>{const l=acts.filter(a=>!soon||a[0]>=today);actEl.innerHTML=l.length?l.map(a=>ev(a[0],a[1],a[2],'','','act-'+a[3])).join(''):'<li class="ev"><div></div><div><div class="t">Geen komende activiteiten meer dit jaar</div><div class="m">Het programma voor 2027 volgt. Bekijk hieronder alvast de plannen voor 2027.</div></div></li>';fS.setAttribute('aria-pressed',soon);fA.setAttribute('aria-pressed',!soon)};
 fS.addEventListener('click',()=>renderActs(true));fA.addEventListener('click',()=>renderActs(false));
@@ -543,7 +553,9 @@ const actSvg=(cat)=>`<svg class="det-img" viewBox="0 0 800 340" role="img" aria-
 const actImg=a=>{const f=FOTO[a[3].replace(/-1[56]-december$/,'')];return f?`<img class="det-img" src="${f}" alt="Sfeerfoto ${esc(a[1].toLowerCase())}" width="800" height="340">`:actSvg(a[2])};
 const showAct=a=>{document.getElementById('act-img').innerHTML=actImg(a);document.getElementById('act-title').textContent=a[1];const d=a[0];document.getElementById('act-meta').textContent=`${a[2]} · ${DAY_L[d.getDay()]} ${d.getDate()} ${MON_L[d.getMonth()]} ${d.getFullYear()}`;document.getElementById('act-text').textContent=a[4];document.getElementById('act-prog').innerHTML=a[5].map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')};
 
-document.getElementById('news').innerHTML=news.map(n=>`<article class="nw">${FOTO[n[4]]?`<img class="nwt" src="${FOTO[n[4]].replace('.jpg','-k.jpg')}" alt="" width="120" height="84" loading="lazy">`:`<svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg>`}<div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`).join('');
+const nwHtml=n=>`<article class="nw">${FOTO[n[4]]?`<img class="nwt" src="${FOTO[n[4]].replace('.jpg','-k.jpg')}" alt="" width="120" height="84" loading="lazy">`:`<svg class="nwt" viewBox="0 0 160 112" role="img" aria-label="Foto ${esc(n[1])}"><rect width="160" height="112" fill="#0095db"/><circle cx="140" cy="110" r="56" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="14"/><circle cx="80" cy="56" r="30" fill="${TINTS[n[3]]||'#bfe6fb'}"/><g transform="translate(80 56) scale(1.6) translate(-12 -12)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICON[n[3]]||ICON.Uitje}</g></svg>`}<div><time>${n[0].getDate()} ${MON_L[n[0].getMonth()]} ${n[0].getFullYear()}</time><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div></article>`;
+document.getElementById('news').innerHTML=news.slice(0,3).map(nwHtml).join('');
+document.getElementById('news-all').innerHTML=news.map(nwHtml).join('');
 
 /* nieuwsbrieven */
 {
@@ -594,8 +606,8 @@ document.getElementById('f-again').addEventListener('click',()=>{form.reset();fo
 
 
 /* routing */
-const pages=['home','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact','privacy'];
-const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const p=act?'act':pages.includes(h)?h:'home';[...pages,'act'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+const pages=['home','nieuws','agenda','klaverjassen','nieuwsbrieven','voordeelacties','bestuur','lid-worden','contact','privacy'];
+const route=()=>{const h=location.hash.slice(1);const act=h.startsWith('act-')&&acts.find(a=>'act-'+a[3]===h);if(act)showAct(act);const p=act?'act':pages.includes(h)?h:'home';[...pages,'act'].forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));const navP=p==='act'?'agenda':p==='nieuws'?'home':p;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navP)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }
 </script>
